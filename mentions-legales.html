@@ -1,0 +1,128 @@
+<!--
+  Clavium — armoire à clés numérique
+  © 2026 Shams Guettaf — Anthropotech Lab. Tous droits réservés.
+  Voir LICENSE.md — reproduction et réutilisation interdites sans autorisation écrite.
+-->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mentions légales — Clavium</title>
+<meta name="description" content="Mentions légales, hébergement et politique de données personnelles de Clavium." />
+<meta name="theme-color" content="#eaf5fb" />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+<style>
+:root{
+  --bg-haut:#eaf5fb; --bg-bas:#ffffff;
+  --ink:#1f2a44; --ink-dim:#66718a;
+  --ligne:rgba(31,42,68,.12);
+  --marque-a:#6f6ad8; --marque-b:#4fa7e8;
+  --warm:#f4f7fb; --border:#e3e9f2;
+  --alerte-bg:#fff8f0; --alerte-bord:#e8d5b0; --alerte-ink:#7a5a30;
+  --sans:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:linear-gradient(180deg,var(--bg-haut),var(--bg-bas) 380px);color:var(--ink);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--ligne);padding:.9rem 1.5rem;display:flex;align-items:center;justify-content:space-between;z-index:10}
+header a{color:var(--ink);text-decoration:none;font-size:.85rem;display:flex;align-items:center;gap:.4rem}
+header a:hover{color:var(--marque-a)}
+.brand{font-weight:700}
+main{max-width:720px;margin:0 auto;padding:3rem 1.5rem 5rem}
+h1{font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:.4rem;letter-spacing:-.01em}
+.sub{color:var(--ink-dim);font-size:.9rem;margin-bottom:2.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--ligne)}
+section{margin-bottom:2.25rem;padding-bottom:2.25rem;border-bottom:1px solid var(--ligne)}
+section:last-of-type{border-bottom:none}
+.label{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:.5rem}
+h2{font-size:1.15rem;font-weight:600;margin-bottom:.75rem}
+p{font-size:.92rem;color:var(--ink-dim);margin-bottom:.7rem}
+p:last-child{margin-bottom:0}
+strong{color:var(--ink);font-weight:600}
+a{color:var(--marque-a);text-decoration:underline}
+.info{background:var(--warm);border:1px solid var(--border);border-radius:10px;padding:1.1rem 1.3rem;margin:.9rem 0}
+.info p{font-size:.88rem;margin-bottom:.4rem}
+.info p:last-child{margin-bottom:0}
+.alerte{background:var(--alerte-bg);border:1px solid var(--alerte-bord);border-radius:10px;padding:.9rem 1.2rem;margin:.9rem 0;font-size:.85rem;color:var(--alerte-ink)}
+footer{max-width:720px;margin:0 auto;padding:1.5rem;border-top:1px solid var(--ligne);font-size:.78rem;color:var(--ink-dim);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="brand">🔑 Clavium</a>
+  <a href="index.html">← Retour</a>
+</header>
+
+<main>
+  <h1>Mentions légales</h1>
+  <p class="sub">Conformément à la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (LCEN) et au Règlement général sur la protection des données (RGPD).<br>Dernière mise à jour : août 2026.</p>
+
+  <section>
+    <p class="label">01</p>
+    <h2>Éditeur</h2>
+    <div class="info">
+      <p><strong>Nom :</strong> Shams Guettaf</p>
+      <p><strong>Marque éditoriale :</strong> Anthropotech Lab</p>
+      <p><strong>Contact :</strong> <a href="mailto:shamsetdean@gmail.com">shamsetdean@gmail.com</a></p>
+    </div>
+    <p>Clavium est un outil interne de gestion de trousseaux de clés (bâtiment et clés de baie), développé pour un usage professionnel restreint.</p>
+  </section>
+
+  <section>
+    <p class="label">02</p>
+    <h2>Hébergement</h2>
+    <div class="info">
+      <p><strong>Hébergeur du site :</strong> GitHub, Inc. — GitHub Pages, 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis</p>
+      <p><strong>Hébergeur de la base de données :</strong> Supabase Inc. (PostgreSQL, authentification)</p>
+    </div>
+    <p>Les fichiers statiques du site sont servis par GitHub Pages. Les comptes utilisateurs et les données de l'armoire à clés (trousseaux, détenteurs, historique) sont stockés dans une base de données Supabase, agissant en tant que sous-traitant au sens du RGPD.</p>
+  </section>
+
+  <section>
+    <p class="label">03</p>
+    <h2>Données personnelles — RGPD</h2>
+    <p>Clavium traite deux catégories de données à caractère personnel :</p>
+    <div class="info">
+      <p><strong>Comptes utilisateurs :</strong> adresse email et mot de passe (haché, jamais stocké ni transmis en clair) des personnes autorisées à utiliser l'application. Les comptes sont créés manuellement par l'administrateur depuis le tableau de bord Supabase — il n'existe aucune auto-inscription.</p>
+      <p><strong>Champ « détenteur » :</strong> nom de la personne détenant physiquement un trousseau à un instant donné, saisi par un utilisateur autorisé lors d'un emprunt.</p>
+    </div>
+    <p><strong>Finalité :</strong> assurer la traçabilité des accès physiques (qui détient quelle clé) à des fins de sécurité du bâtiment.</p>
+    <p><strong>Base légale :</strong> intérêt légitime de l'organisation à sécuriser l'accès à ses locaux (art. 6.1.f du RGPD).</p>
+    <p><strong>Durée de conservation :</strong> les données de compte sont conservées tant que la personne est autorisée à utiliser l'outil ; l'historique des emprunts est conservé pour la durée nécessaire au suivi des accès, puis supprimé ou anonymisé à la demande de l'administrateur.</p>
+    <p><strong>Destinataires :</strong> aucune donnée n'est transmise à un tiers autre que Supabase (hébergement technique). Aucune donnée n'est vendue, ni utilisée à des fins commerciales ou publicitaires.</p>
+    <p>Conformément au RGPD (Règlement UE 2016/679), toute personne concernée dispose d'un droit d'accès, de rectification, d'effacement et de portabilité de ses données. Pour exercer ces droits : <a href="mailto:shamsetdean@gmail.com">shamsetdean@gmail.com</a>.</p>
+  </section>
+
+  <section>
+    <p class="label">04</p>
+    <h2>Sécurité</h2>
+    <p>L'authentification est gérée par Supabase Auth ; les mots de passe ne sont jamais visibles en clair dans le code ni dans la base. L'accès en lecture/écriture aux données est contrôlé côté serveur par des règles de sécurité (Row Level Security).</p>
+    <div class="alerte">
+      ⚠ Ce dispositif protège l'accès aux données de l'armoire à clés, mais ne se substitue pas à une politique de sécurité physique du bâtiment.
+    </div>
+  </section>
+
+  <section>
+    <p class="label">05</p>
+    <h2>Propriété intellectuelle</h2>
+    <p>Le code source, le design et la structure de Clavium sont la propriété de Shams Guettaf — Anthropotech Lab. Voir le fichier <a href="LICENSE.md">LICENSE.md</a> du dépôt pour les conditions d'utilisation et de réutilisation.</p>
+  </section>
+
+  <section>
+    <p class="label">06</p>
+    <h2>Contact</h2>
+    <div class="info">
+      <p><strong>Email :</strong> <a href="mailto:shamsetdean@gmail.com">shamsetdean@gmail.com</a></p>
+    </div>
+    <p>Pour toute question relative aux données traitées par Clavium ou pour exercer vos droits RGPD, contactez l'administrateur à l'adresse ci-dessus.</p>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 Shams Guettaf — Anthropotech Lab</p>
+  <p><a href="index.html">← Retour à Clavium</a></p>
+</footer>
+
+</body>
+</html>
