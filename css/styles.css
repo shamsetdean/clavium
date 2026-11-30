@@ -640,6 +640,8 @@ dialog.dialogue::backdrop { background: rgba(60, 80, 150, 0.25); backdrop-filter
 .pastille--emprunte { background: var(--out-bg); color: var(--out-fg); }
 .pastille--role-admin { background: rgba(111, 106, 216, 0.14); color: var(--marque-a); }
 .pastille--role-utilisateur { background: rgba(35, 179, 186, 0.14); color: var(--baie-a); }
+.pastille--role-limite { background: rgba(35, 179, 186, 0.14); color: var(--baie-a); }
+.pastille--role-editeur { background: rgba(111, 106, 216, 0.08); color: var(--marque-a); }
 
 .dialogue__intro { font-size: 0.82rem; color: var(--ink-dim); margin: 0 0 1rem; }
 

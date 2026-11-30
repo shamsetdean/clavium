@@ -47,6 +47,8 @@ const App = (() => {
 
   const LIBELLES_ROLE = {
     admin: "Administrateur",
+    editeur: "Éditeur",
+    limite: "Accès limité",
     utilisateur: "Accès limité",
   };
 
@@ -109,6 +111,11 @@ const App = (() => {
 
   function estAdmin() {
     return etat.utilisateurCourant?.role === "admin";
+  }
+
+  /** Admin ou éditeur : peut ajouter et modifier des trousseaux (pas les retirer, pas gérer les comptes). */
+  function peutEcrire() {
+    return estAdmin() || etat.utilisateurCourant?.role === "editeur";
   }
 
   function genererId(prefixe) {
@@ -240,7 +247,7 @@ const App = (() => {
     if (!trousseau) {
       creneau.classList.add("creneau--vide");
       creneau.setAttribute("aria-label", `Crochet ${numero}, libre`);
-      if (estAdmin()) creneau.addEventListener("click", () => ouvrirFormulaire(null, numero));
+      if (peutEcrire()) creneau.addEventListener("click", () => ouvrirFormulaire(null, numero));
       return frag;
     }
 
@@ -364,7 +371,7 @@ const App = (() => {
   }
 
   function ouvrirFormulaire(id = null, crochetPrefill = null) {
-    if (!estAdmin()) return;
+    if (!peutEcrire()) return;
     const trousseau = id ? trouverTrousseau(id) : null;
     els.formTrousseau.reset();
     els.formTrousseau.elements["id"].value = trousseau ? trousseau.id : "";
@@ -487,7 +494,7 @@ const App = (() => {
       ${trousseau.notes ? `<p class="detail__notes">${echapper(trousseau.notes)}</p>` : ""}
 
       <div class="detail__actions">
-        ${estAdmin() ? '<button type="button" class="bouton bouton--discret" data-action="modifier">Modifier</button>' : ""}
+        ${peutEcrire() ? '<button type="button" class="bouton bouton--discret" data-action="modifier">Modifier</button>' : ""}
         <button type="button" class="bouton bouton--discret" data-action="${trousseau.statut === "emprunte" ? "restituer" : "emprunter"}">
           ${trousseau.statut === "emprunte" ? "Restituer" : "Emprunter"}
         </button>
@@ -654,15 +661,15 @@ const App = (() => {
     }
   }
 
-  /** Cache les actions réservées à l'administrateur pour un compte à accès limité. */
+  /** Cache l'ajout de trousseau pour un compte à accès limité (admin et éditeur le gardent). */
   function appliquerRestrictionsRole() {
-    if (estAdmin()) return;
+    if (peutEcrire()) return;
     els.boutonAjouter.hidden = true;
   }
 
   let initialise = false;
 
-  /** @param {{id: string, nom: string, role: "admin"|"utilisateur"}} utilisateur - profil qui vient de se connecter */
+  /** @param {{id: string, nom: string, role: "admin"|"editeur"|"limite"}} utilisateur - profil qui vient de se connecter */
   async function initialiser(utilisateur) {
     if (initialise) return; // évite une double init si Auth rappelle après un rechargement
     initialise = true;
